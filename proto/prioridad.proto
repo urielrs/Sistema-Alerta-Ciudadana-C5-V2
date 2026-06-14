@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package prioridad;
+
+service PrioridadService {
+  rpc ClasificarAlerta (AlertaRequest) returns (AlertaResponse);
+}
+
+message AlertaRequest {
+  string dispositivoId = 1;
+  double latitud = 2;
+  double longitud = 3;
+  string timestamp = 4;
+  string tipoEmergencia = 5;
+}
+
+message AlertaResponse {
+  string dispositivoId = 1;
+  double latitud = 2;
+  double longitud = 3;
+  string timestamp = 4;
+  string tipoEmergencia = 5;
+  string prioridad = 6;
+  string mensaje = 7;
+}

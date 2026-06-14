@@ -1,0 +1,54 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: white;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 25px;
+}
+
+h1, h2 {
+  text-align: center;
+}
+
+.estado {
+  text-align: center;
+  color: #22c55e;
+  font-weight: bold;
+}
+
+#map {
+  height: 450px;
+  width: 100%;
+  border-radius: 15px;
+  margin: 25px 0;
+  border: 3px solid #2563eb;
+}
+
+.alertas {
+  display: grid;
+  gap: 15px;
+}
+
+.card {
+  background: #1f2937;
+  border-left: 8px solid #6b7280;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.critica {
+  border-left-color: #dc2626;
+}
+
+.alta {
+  border-left-color: #f97316;
+}
+
+.media {
+  border-left-color: #eab308;
+}
