@@ -12,10 +12,46 @@
     <h1>Sistema de Alerta Ciudadana C5</h1>
     <p class="estado">Conectado a WebSocket en tiempo real</p>
 
-    <div id="map"></div>
+    <div class="filtros">
+      <button onclick="cargarHistorial()">Ver historial</button>
+
+      <select id="filtroPrioridad">
+        <option value="">Todas las prioridades</option>
+        <option value="CRITICA">CRÍTICA</option>
+        <option value="ALTA">ALTA</option>
+        <option value="MEDIA">MEDIA</option>
+      </select>
+
+      <select id="filtroZona">
+        <option value="">Todas las zonas</option>
+        <option value="ZONA NORTE">ZONA NORTE</option>
+        <option value="ZONA CENTRO">ZONA CENTRO</option>
+        <option value="ZONA SUR">ZONA SUR</option>
+      </select>
+
+      <input type="date" id="filtroFecha" />
+
+      <button onclick="aplicarFiltros()">Aplicar filtros</button>
+      <button onclick="limpiarPanel()">Limpiar panel</button>
+    </div>
 
     <h2>Alertas en tiempo real</h2>
     <section id="alertas" class="alertas"></section>
+
+    <h2>Historial PostgreSQL</h2>
+    <section id="historial" class="alertas"></section>
+
+    <section id="detalle" class="detalle oculto">
+      <button id="cerrarDetalle" class="btn-cerrar">
+        ✖ Cerrar
+      </button>
+
+      <h2>Detalle de la emergencia</h2>
+
+      <div id="infoDetalle" class="info-detalle"></div>
+
+      <div id="map"></div>
+    </section>
   </main>
 
   <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>

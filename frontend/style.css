@@ -8,37 +8,88 @@ body {
 .container {
   max-width: 1200px;
   margin: auto;
-  padding: 25px;
+  padding: 35px;
 }
 
-h1, h2 {
+h1,
+h2 {
   text-align: center;
+}
+
+h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
 }
 
 .estado {
   text-align: center;
   color: #22c55e;
   font-weight: bold;
+  margin-bottom: 30px;
 }
 
-#map {
-  height: 450px;
-  width: 100%;
-  border-radius: 15px;
-  margin: 25px 0;
-  border: 3px solid #2563eb;
+.filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 35px;
+}
+
+button,
+select,
+input[type="date"] {
+  padding: 14px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+button {
+  background: #3730f7;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+select,
+input[type="date"] {
+  background: #f9fafb;
+  color: #111827;
 }
 
 .alertas {
   display: grid;
   gap: 15px;
+  margin-bottom: 45px;
 }
 
 .card {
   background: #1f2937;
   border-left: 8px solid #6b7280;
-  padding: 18px;
+  padding: 18px 22px;
   border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.01);
+  background: #374151;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.card p {
+  margin: 4px 0;
+  font-size: 17px;
 }
 
 .critica {
@@ -51,4 +102,49 @@ h1, h2 {
 
 .media {
   border-left-color: #eab308;
+}
+
+.detalle {
+  background: #1f2937;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.oculto {
+  display: none;
+}
+
+.btn-cerrar {
+  float: right;
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-cerrar:hover {
+  background: #b91c1c;
+}
+
+.info-detalle {
+  background: #111827;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.info-detalle p {
+  margin: 8px 0;
+  font-size: 17px;
+}
+
+#map {
+  height: 430px;
+  width: 100%;
+  border-radius: 15px;
+  border: 3px solid #2563eb;
 }

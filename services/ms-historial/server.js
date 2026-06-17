@@ -1,8 +1,11 @@
 const express = require("express");
+const cors = require("cors");
 const Redis = require("ioredis");
 const { Pool } = require("pg");
 
 const app = express();
+
+app.use(cors());
 app.use(express.json());
 
 const PORT = 3005;
@@ -42,41 +45,6 @@ async function crearTabla() {
   }
 }
 
-async function escucharRedis() {
-  let ultimoId = "$";
-
-  while (true) {
-    try {
-      const resultado = await redis.xread(
-        "BLOCK",
-        0,
-        "STREAMS",
-        "alertas_stream",
-        ultimoId
-      );
-
-      if (!resultado) continue;
-
-      const mensajes = resultado[0][1];
-
-      for (const mensaje of mensajes) {
-        ultimoId = mensaje[0];
-
-        const campos = mensaje[1];
-        const dataIndex = campos.indexOf("data");
-
-        if (dataIndex === -1) continue;
-
-        const alerta = JSON.parse(campos[dataIndex + 1]);
-
-        await guardarAlerta(alerta);
-      }
-    } catch (error) {
-      console.error("Error leyendo Redis:", error.message);
-    }
-  }
-}
-
 async function guardarAlerta(alerta) {
   try {
     await pool.query(
@@ -105,9 +73,55 @@ async function guardarAlerta(alerta) {
       ]
     );
 
-    console.log("Alerta guardada en PostgreSQL:", alerta.dispositivoId);
+    console.log(
+      "Alerta guardada en PostgreSQL:",
+      alerta.dispositivoId
+    );
   } catch (error) {
-    console.error("Error guardando alerta:", error.message);
+    console.error(
+      "Error guardando alerta:",
+      error.message
+    );
+  }
+}
+
+async function escucharRedis() {
+  let ultimoId = "$";
+
+  while (true) {
+    try {
+      const resultado = await redis.xread(
+        "BLOCK",
+        0,
+        "STREAMS",
+        "alertas_stream",
+        ultimoId
+      );
+
+      if (!resultado) continue;
+
+      const mensajes = resultado[0][1];
+
+      for (const mensaje of mensajes) {
+        ultimoId = mensaje[0];
+
+        const campos = mensaje[1];
+        const dataIndex = campos.indexOf("data");
+
+        if (dataIndex === -1) continue;
+
+        const alerta = JSON.parse(
+          campos[dataIndex + 1]
+        );
+
+        await guardarAlerta(alerta);
+      }
+    } catch (error) {
+      console.error(
+        "Error leyendo Redis:",
+        error.message
+      );
+    }
   }
 }
 
@@ -120,16 +134,25 @@ app.get("/", (req, res) => {
 
 app.get("/alertas", async (req, res) => {
   try {
-    const resultado = await pool.query(
-      `
-      SELECT *
+    const resultado = await pool.query(`
+      SELECT
+        id,
+        dispositivo_id,
+        latitud,
+        longitud,
+        tipo_emergencia,
+        prioridad,
+        zona,
+        timestamp_alerta,
+        procesada_en
       FROM alertas
       ORDER BY id DESC
-      `
-    );
+    `);
 
     res.json(resultado.rows);
   } catch (error) {
+    console.error(error);
+
     res.status(500).json({
       error: error.message,
     });
@@ -176,8 +199,32 @@ app.get("/alertas/zona/:zona", async (req, res) => {
   }
 });
 
+app.get("/alertas/fecha/:fecha", async (req, res) => {
+  try {
+    const fecha = req.params.fecha;
+
+    const resultado = await pool.query(
+      `
+      SELECT *
+      FROM alertas
+      WHERE DATE(timestamp_alerta) = $1
+      ORDER BY id DESC
+      `,
+      [fecha]
+    );
+
+    res.json(resultado.rows);
+  } catch (error) {
+    res.status(500).json({
+      error: error.message,
+    });
+  }
+});
+
 app.listen(PORT, async () => {
-  console.log(`ms-historial corriendo en puerto ${PORT}`);
+  console.log(
+    `ms-historial corriendo en puerto ${PORT}`
+  );
 
   await crearTabla();
 
