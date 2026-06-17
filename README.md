@@ -298,6 +298,14 @@ http://localhost:8088
 
 ---
 
+## Decisiones Arquitectónicas (ADR)
+
+El proyecto documenta las siguientes decisiones arquitectónicas:
+
+- ADR-001: Uso de MQTT para comunicación con ESP32.
+- ADR-002: Uso de Redis Streams para cola de eventos.
+- ADR-003: Uso de PostgreSQL Master-Replica para persistencia y escalabilidad.
+
 # Resultados
 
 El sistema permite visualizar en tiempo real alertas ciudadanas clasificadas por prioridad, ubicación y tipo de emergencia, garantizando almacenamiento persistente, alta disponibilidad y comunicación eficiente entre servicios.

@@ -21,9 +21,31 @@ socket.on("connect", () => {
 });
 
 socket.on("nueva-alerta", (alerta) => {
-  const idAlerta = `${alerta.dispositivoId}-${alerta.timestamp}-${alerta.tipoEmergencia}`;
+  const dispositivo =
+    alerta.dispositivoId ||
+    alerta.dispositivo_id ||
+    "SIN_DISPOSITIVO";
+
+  const tipo =
+    alerta.tipoEmergencia ||
+    alerta.tipo_emergencia ||
+    "SIN_TIPO";
+
+  const fecha =
+    alerta.timestamp ||
+    alerta.timestamp_alerta ||
+    alerta.procesadaEn ||
+    alerta.procesada_en ||
+    Date.now();
+
+  const lat = alerta.latitud || "SIN_LAT";
+  const lon = alerta.longitud || "SIN_LON";
+
+  const idAlerta =
+    `${dispositivo}-${fecha}-${tipo}-${lat}-${lon}`;
 
   if (alertasMostradas.has(idAlerta)) {
+    console.log("Alerta duplicada ignorada:", idAlerta);
     return;
   }
 
@@ -110,6 +132,7 @@ function mostrarDetalle(alerta) {
 
 function mostrarMapa(lat, lon, alerta) {
   if (isNaN(lat) || isNaN(lon)) {
+    console.error("Coordenadas inválidas:", alerta);
     return;
   }
 
